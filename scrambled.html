@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Scramble Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body{
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        #foodImage {
+            display: none;  
+            margin-top: 20px;
+            max-width: 300px;  
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+        .image-container {
+            display: flex;
+            justify-content: center; 
+            margin-top: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 16px;
+            font-size: 16px;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Word Scramble Game 🍽️</h1>
+    <div>
+        <p>Try to guess the word!</p>
+        <h2 id="scrambledWord"></h2>
+    </div>
+    <div>
+        <input type="text" id="guess" placeholder="Enter your guess here" >
+    </div>
+    <br>
+    <button id="checkAnswer">✅Check Answer</button>
+    <button id="newWord">🔄New Word</button>
+    <div id="result"></div>
+    <div class="image-container">
+        <img id="foodImage" alt="Food Image">
+    </div>
+</body>
+
+<script>
+    const words = ["boboji","Potato","Pizza","Chocolate","dumplings","pineapple","hotpot","milk","chicken","sandwich","icecream"];
+    const imageMap={ 
+        "boboji": "images\\boboji.jpg",
+        "Potato": "images\\potato.png",
+        "Pizza": "images\\pizza.png",
+        "Chocolate": "images\\chocolate.png",
+        "dumplings": "images\\dumplings.jpg",
+        "pineapple": "images\\pineapple.png",
+        "hotpot": "images\\hotpot.png",
+        "milk": "images\\milk.png",
+        "chicken": "images\\chicken.png",
+        "sandwich": "images\\sandwich.png",
+        "icecream": "images\\icecream.png"
+    }
+    let currentWord = "";
+
+    const foodImage = document.getElementById("foodImage");
+
+    document.getElementById("checkAnswer").addEventListener("click", checkAnswer);
+    document.getElementById("newWord").addEventListener("click", newWord);
+
+    function newWord() {
+            const randomIndex = Math.floor(Math.random() * words.length);  //lower whole number
+            currentWord = words[randomIndex];
+            document.getElementById("scrambledWord").innerText = scrambleWord(currentWord).toLowerCase();
+            document.getElementById("result").innerText = "";
+            document.getElementById("guess").value = "";
+            foodImage.style.display = "none";
+    }
+
+    function scrambleWord(word) {
+        let scrambled = word.split(""); //separate and nothing between eg: SHinchan to s h i n c h a n
+        for (let i = scrambled.length - 1; i > 0; i--) {
+            const randomIndex = Math.floor(Math.random() * (i + 1));
+            [scrambled[i], scrambled[randomIndex]] = [scrambled[randomIndex], scrambled[i]]; //swap position from last to randomindex until the first 
+        }
+        return scrambled.join(""); 
+    }
+
+    function checkAnswer() {
+        const userGuess = document.getElementById("guess").value;
+        const resultDiv =document.getElementById("result");
+        if (userGuess.toLowerCase() === currentWord.toLowerCase()) {
+            resultDiv.innerText = "Correct! Well done!";
+            foodImage.src = imageMap[currentWord]; //here we ask ai for help about how to show the coressponding image when the answer guess is correct
+            foodImage.style.display = "block";
+        } else {
+            resultDiv.innerText = "Wrong! Please try again!";
+            foodImage.style.display = "none";
+        }
+    }
+
+    newWord();
+
+</script>
+</html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
